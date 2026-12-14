@@ -6,11 +6,11 @@ on:
       release-version:
         description: Release Version
         required: true
-        default: 2.0.0
+        default: 15.0.0
       snapshot-version:
         description: Snapshot Version
         required: true
-        default: 3.0.0-SNAPSHOT
+        default: 16.0.0-SNAPSHOT
 
 run-name: 'version set to ${{ inputs.release-version }} for release'
 
@@ -28,13 +28,13 @@ jobs:
       release-content: |
         ## codbex-helios - ${{ inputs.release-version }}
         
-        JavaScript and TypeScript Pro-Code Platform
+        Pro-Code Platform
         
         ## Deployment
         
         ```
         docker run --name codbex-helios \
-        --rm -p 80:80 -p 8081:8081 \
+        --rm -p 80:80 \
         ghcr.io/codbex/codbex-helios:${{ inputs.release-version }}
         ```
         
