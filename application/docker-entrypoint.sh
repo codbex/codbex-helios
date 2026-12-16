@@ -8,8 +8,19 @@
 # Pass the agent through this variable and not through JAVA_TOOL_OPTIONS: every JVM the product
 # starts (the Java language server) would inherit that one and fail to listen on the same port.
 
+# A JVM refuses to load the JDWP agent twice and exits, so the agent is not added when one of the
+# JVM's own option variables already starts it. JDWP_AGENT is reset first: a variable of that name
+# inherited from the environment must never reach the command line.
+JDWP_AGENT=
 if [ -n "${DIRIGIBLE_JAVA_DEBUG_JDWP_PORT}" ]; then
-    JDWP_AGENT="-agentlib:jdwp=transport=dt_socket,server=y,suspend=n,address=127.0.0.1:${DIRIGIBLE_JAVA_DEBUG_JDWP_PORT}"
+    case "${JAVA_TOOL_OPTIONS} ${JDK_JAVA_OPTIONS} ${_JAVA_OPTIONS}" in
+        *jdwp*)
+            echo "DIRIGIBLE_JAVA_DEBUG_JDWP_PORT is set, but the JVM options already start a JDWP agent: not adding a second one." >&2
+            ;;
+        *)
+            JDWP_AGENT="-agentlib:jdwp=transport=dt_socket,server=y,suspend=n,address=127.0.0.1:${DIRIGIBLE_JAVA_DEBUG_JDWP_PORT}"
+            ;;
+    esac
 fi
 
 # PropertiesLauncher (not -jar / JarLauncher) so AOT-compiled module jars dropped into /modules
