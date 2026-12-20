@@ -236,6 +236,22 @@
             <groupId>org.eclipse.dirigible</groupId>
             <artifactId>dirigible-components-engine-openapi</artifactId>
         </dependency>
+        <!--
+            MCP: the Model Context Protocol endpoint (/services/mcp and /services/mcp/<project>), where an AI
+            assistant calls the applications' @Tool controller operations on a person's behalf, and the
+            backend of the shells' Settings > Assistants and Proposals pages. Without it the tools are
+            published but nothing serves them.
+        -->
+        <dependency>
+            <groupId>org.eclipse.dirigible</groupId>
+            <artifactId>dirigible-components-engine-mcp</artifactId>
+            <exclusions>
+                <exclusion>
+                    <groupId>org.eclipse.dirigible</groupId>
+                    <artifactId>dirigible-components-api-modules-javascript</artifactId>
+                </exclusion>
+            </exclusions>
+        </dependency>
 
         <!-- UI Frontend -->
         <dependency>
