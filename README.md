@@ -2,7 +2,7 @@
 
 [![Build Status](https://github.com/codbex/codbex-helios/actions/workflows/build.yaml/badge.svg)](https://github.com/codbex/codbex-helios/actions/workflows/build.yaml)
 [![Eclipse License](https://img.shields.io/badge/License-EPL%202.0-brightgreen.svg)](https://github.com/codbex/codbex-helios/blob/main/LICENSE)
-[![Maven Central](https://img.shields.io/maven-central/v/com.codbex.helios/codbex-helios-application.svg)](https://central.sonatype.com/namespace/com.codbex.helios)
+[![Release](https://img.shields.io/github/v/release/codbex/codbex-helios?label=release)](https://github.com/codbex/codbex-helios/releases/latest)
 
 Helios Edition contains pro-code development standard components.
 
